@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>サクズ｜作図の手順を、コンパスと定規が動くアニメーションで1ステップずつ見せる</title>
+<meta name="description" content="垂直二等分線・角の二等分線・垂線（直線上の点／直線外の点）・正三角形・円の接線・30°/45°/60°の角・円の中心・三角形の内心と外心の11種類。コンパスが針をさして弧をかき、定規が線を引く様子を1ステップずつ再生します。もとの点はドラッグで動かせて、どんな位置でも手順がそのまま使えることを確かめられます。「なぜこれでいいの？」の説明（ひし形・線対称・合同）、手順のならべかえクイズ、手順カードの印刷つき。">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="サクズ｜作図の手順を、コンパスと定規が動くアニメーションで1ステップずつ見せる">
+<meta property="og:type" content="website">
+<meta property="og:description" content="垂直二等分線・角の二等分線・垂線（直線上の点／直線外の点）・正三角形・円の接線・30°/45°/60°の角・円の中心・三角形の内心と外心の11種類。コンパスが針をさして弧をかき、定規が線を引く様子を1ステップずつ再生します。もとの点はドラッグで動かせて、どんな位置でも手順がそのまま使えることを確かめられます。「なぜこれでいいの？」の説明（ひし形・線対称・合同）、手順のならべかえクイズ、手順カードの印刷つき。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="サクズ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#0f766e}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.sk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}.sk>*{min-width:0}
+@media(max-width:900px){.sk{grid-template-columns:1fr}}
+.cvw{background:#fff;border:1px solid var(--line);border-radius:14px}
+#cv{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.stl{list-style:none;padding:0;margin:0}
+.stl li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px;border-radius:10px;margin-bottom:4px;cursor:pointer;font-size:15px;line-height:1.5}
+.stl li .n{width:24px;height:24px;border-radius:50%;background:#cbd5e1;color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+.stl li.done .n{background:var(--a)}.stl li.cur{background:#ccfbf1}.stl li.cur .n{background:#f59e0b}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.why{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7}
+.ord button{display:block;width:100%;text-align:left;margin-bottom:6px;padding:10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:15px;cursor:pointer}
+.ord button.pk{opacity:.4}
+.ord .ans div{padding:6px 10px;border-radius:8px;margin-bottom:4px;background:#f1f5f9}
+.ord .ans div.ok{background:#dcfce7}.ord .ans div.ng{background:#fee2e2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">⌒</div><div>サクズ<small>作図の手順</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='sakuzu.v1';const W=900,H=560;
+const d2r=Math.PI/180;const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l]};const ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0])/d2r;const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+function ccx(c1,r1,c2,r2){const d=dist(c1,c2);if(d<1e-6||d>r1+r2||d<Math.abs(r1-r2))return null;const x=(d*d+r1*r1-r2*r2)/(2*d);const h=Math.sqrt(Math.max(0,r1*r1-x*x));const u=nrm(sub(c2,c1));const p=add(c1,mul(u,x));return [[p[0]-u[1]*h,p[1]+u[0]*h],[p[0]+u[1]*h,p[1]-u[0]*h]]}
+function lcx(a,b,c,r){const d=sub(b,a);const f=sub(a,c);const A=d[0]*d[0]+d[1]*d[1],B=2*(f[0]*d[0]+f[1]*d[1]),C=f[0]*f[0]+f[1]*f[1]-r*r;const D=B*B-4*A*C;if(D<0)return null;return [-1,1].map(s=>{const t=(-B+s*Math.sqrt(D))/(2*A);return add(a,mul(d,t))})}
+function llx(a,b,c,d){const r=sub(b,a),s=sub(d,c);const den=r[0]*s[1]-r[1]*s[0];if(Math.abs(den)<1e-9)return null;const t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/den;return add(a,mul(r,t))}
+// 弧：中心 c、半径 r、通したい点 pts のまわり
+function arcAround(c,r,pts,pad=16){const as=pts.map(p=>ang(c,p));let a0=as[0],a1=as[0];for(const a of as.slice(1)){let d=a-as[0];while(d>180)d-=360;while(d<-180)d+=360;a0=Math.min(a0,as[0]+d);a1=Math.max(a1,as[0]+d)}return {t:'arc',c,r,a0:a0-pad,a1:a1+pad}}
+const C=[
+ {k:'pb',n:'垂直二等分線',g:{A:[260,330],B:[620,300]},build(g){const {A,B}=g;const r=dist(A,B)*.72;const X=ccx(A,r,B,r);const [P,Q]=cross(A,B,X[0])<0?X:[X[1],X[0]];const M=llx(P,Q,A,B);
+  return {given:[{t:'seg',a:A,b:B},{t:'pt',p:A,l:'A'},{t:'pt',p:B,l:'B'}],steps:[
+   {s:`点Aを中心に、ABの半分より大きい半径で円（弧）をかく。`,o:[arcAround(A,r,[P,Q])]},
+   {s:`点Bを中心に、同じ半径で弧をかく。2つの弧の交点を P, Q とする。`,o:[arcAround(B,r,[P,Q]),{t:'pt',p:P,l:'P'},{t:'pt',p:Q,l:'Q'}]},
+   {s:`直線PQをひく。これが線分ABの垂直二等分線。ABとの交点Mは中点。`,o:[{t:'line',a:P,b:Q,main:1},{t:'pt',p:M,l:'M',sm:1}]}]}},
+  why:'AP＝BP＝AQ＝BQ（同じ半径）なので、四角形APBQはひし形。ひし形の対角線は、たがいに他を垂直に2等分するから、PQ はABの垂直二等分線。（PはA,Bから等しい距離にある点）'},
+ {k:'ab',n:'角の二等分線',g:{O:[200,420],A:[700,430],B:[560,130]},build(g){const {O,A,B}=g;const r=Math.min(dist(O,A),dist(O,B))*.45;const Cp=add(O,mul(nrm(sub(A,O)),r)),D=add(O,mul(nrm(sub(B,O)),r));const r2=dist(Cp,D)*.8;const X=ccx(Cp,r2,D,r2);const E=X.sort((p,q)=>dist(q,O)-dist(p,O))[0];
+  return {given:[{t:'ray',a:O,b:A},{t:'ray',a:O,b:B},{t:'pt',p:O,l:'O'},{t:'pt',p:A,l:'A',sm:1},{t:'pt',p:B,l:'B',sm:1}],steps:[
+   {s:`頂点Oを中心に円（弧）をかき、辺OA、OBとの交点をC、Dとする。`,o:[arcAround(O,r,[Cp,D],10),{t:'pt',p:Cp,l:'C'},{t:'pt',p:D,l:'D'}]},
+   {s:`点C、Dを中心に、同じ半径の弧をかき、その交点をEとする。`,o:[arcAround(Cp,r2,[E],18),arcAround(D,r2,[E],18),{t:'pt',p:E,l:'E'}]},
+   {s:`半直線OEをひく。これが∠AOBの二等分線。`,o:[{t:'ray',a:O,b:E,main:1}]}]}},
+  why:'△OCE と △ODE で、OC＝OD、CE＝DE、OEは共通。3組の辺がそれぞれ等しいので △OCE≡△ODE。よって ∠COE＝∠DOE。（四角形OCEDはたこ形で、OEについて線対称）'},
+ {k:'pl',n:'垂線（直線上の点Pを通る）',g:{L1:[120,380],L2:[780,340],P:[440,361]},build(g){const {L1,L2}=g;const u=nrm(sub(L2,L1));const t=((g.P[0]-L1[0])*u[0]+(g.P[1]-L1[1])*u[1]);const P=add(L1,mul(u,t));const r=110;const Cp=sub(P,mul(u,r)),D=add(P,mul(u,r));const r2=r*1.5;const X=ccx(Cp,r2,D,r2);const E=X[0][1]<X[1][1]?X[0]:X[1];
+  return {given:[{t:'line',a:L1,b:L2,lab:'ℓ'},{t:'pt',p:P,l:'P'}],fix:{P},steps:[
+   {s:`点Pを中心に円（弧）をかき、直線ℓとの交点をA、Bとする。`,o:[arcAround(P,r,[Cp],12),arcAround(P,r,[D],12),{t:'pt',p:Cp,l:'A'},{t:'pt',p:D,l:'B'}]},
+   {s:`点A、Bを中心に、等しい半径（APより大きく）の弧をかき、交点をQとする。`,o:[arcAround(Cp,r2,[E],16),arcAround(D,r2,[E],16),{t:'pt',p:E,l:'Q'}]},
+   {s:`直線PQをひく。これがPを通るℓの垂線。`,o:[{t:'line',a:P,b:E,main:1}]}]}},
+  why:'180°の角（∠APB）の二等分線をかいていることになるので、90°の角ができる。AQ＝BQ、AP＝BP だから、PQはABの垂直二等分線でもある。'},
+ {k:'po',n:'垂線（直線外の点Pから）',g:{L1:[120,400],L2:[780,370],P:[420,150]},build(g){const {L1,L2,P}=g;const u=nrm(sub(L2,L1));const foot=add(L1,mul(u,(P[0]-L1[0])*u[0]+(P[1]-L1[1])*u[1]));const r=Math.max(dist(P,foot)*1.35,dist(P,foot)+50);const X=lcx(L1,L2,P,r);const [A,B]=X;const Q=ccx(A,r,B,r).sort((p,q)=>dist(q,P)-dist(p,P))[0];
+  return {given:[{t:'line',a:L1,b:L2,lab:'ℓ'},{t:'pt',p:P,l:'P'}],steps:[
+   {s:`点Pを中心に円（弧）をかき、直線ℓとの交点をA、Bとする。`,o:[arcAround(P,r,[A,B],10),{t:'pt',p:A,l:'A'},{t:'pt',p:B,l:'B'}]},
+   {s:`点A、Bを中心に、同じ半径の弧をかき、その交点をQとする（ℓについてPと反対側）。`,o:[arcAround(A,r,[Q],16),arcAround(B,r,[Q],16),{t:'pt',p:Q,l:'Q'}]},
+   {s:`直線PQをひく。これがPからℓへの垂線。`,o:[{t:'line',a:P,b:Q,main:1},{t:'pt',p:foot,l:'H',sm:1}]}]}},
+  why:'PA＝PB＝QA＝QB なので四角形PAQBはひし形。対角線PQとABは垂直に交わる。（PとQは、ℓについて線対称な位置）'},
+ {k:'eq',n:'正三角形',g:{A:[300,420],B:[600,420]},build(g){const {A,B}=g;const r=dist(A,B);const X=ccx(A,r,B,r);const Cp=cross(A,B,X[0])<0?X[0]:X[1];
+  return {given:[{t:'seg',a:A,b:B},{t:'pt',p:A,l:'A'},{t:'pt',p:B,l:'B'}],steps:[
+   {s:`点Aを中心に、半径ABの弧をかく。`,o:[arcAround(A,r,[Cp],18)]},
+   {s:`点Bを中心に、半径BAの弧をかく。交点をCとする。`,o:[arcAround(B,r,[Cp],18),{t:'pt',p:Cp,l:'C'}]},
+   {s:`AとC、BとCを結ぶ。△ABCは正三角形。`,o:[{t:'seg',a:A,b:Cp,main:1},{t:'seg',a:B,b:Cp,main:1}]}]}},
+  why:'AC＝AB（Aを中心とする同じ円の半径）、BC＝BA（Bを中心とする円の半径）なので、AB＝BC＝CA。3つの角はすべて60°。'},
+ {k:'tg',n:'円の接線',g:{O:[380,300],A:[540,220]},build(g){const {O}=g;const R=dist(O,g.A);const A=g.A;const u=nrm(sub(A,O));const r=Math.min(80,R*.6);const Cp=sub(A,mul(u,r)),D=add(A,mul(u,r));const r2=r*1.5;const X=ccx(Cp,r2,D,r2);const E=X[0];
+  return {given:[{t:'circ',c:O,r:R},{t:'pt',p:O,l:'O'},{t:'pt',p:A,l:'A'}],steps:[
+   {s:`半直線OAをひく（Aの先までのばす）。`,o:[{t:'ray',a:O,b:add(A,mul(u,r*1.6))}]},
+   {s:`点Aを中心に弧をかき、半直線OAとの交点をC、Dとする。`,o:[arcAround(A,r,[Cp],12),arcAround(A,r,[D],12),{t:'pt',p:Cp,l:'C'},{t:'pt',p:D,l:'D'}]},
+   {s:`点C、Dを中心に等しい半径の弧をかき、交点をEとする。`,o:[arcAround(Cp,r2,[E],16),arcAround(D,r2,[E],16),{t:'pt',p:E,l:'E'}]},
+   {s:`直線AEをひく。これが点Aにおける円Oの接線。`,o:[{t:'line',a:A,b:E,main:1}]}]}},
+  why:'円の接線は、接点を通る半径に垂直。だから「Aを通るOAの垂線」をかけばよい（直線上の点を通る垂線の作図）。'},
+ {k:'a60',n:'60°の角',g:{O:[240,420],A:[700,420]},build(g){const {O,A}=g;const r=Math.min(220,dist(O,A)*.6);const P=add(O,mul(nrm(sub(A,O)),r));const X=ccx(O,r,P,r);const Q=cross(O,A,X[0])<0?X[0]:X[1];
+  return {given:[{t:'ray',a:O,b:A},{t:'pt',p:O,l:'O'}],steps:[
+   {s:`点Oを中心に弧をかき、半直線との交点をPとする。`,o:[arcAround(O,r,[P,Q],10),{t:'pt',p:P,l:'P'}]},
+   {s:`点Pを中心に、同じ半径の弧をかき、はじめの弧との交点をQとする。`,o:[arcAround(P,r,[Q],18),{t:'pt',p:Q,l:'Q'}]},
+   {s:`半直線OQをひく。∠POQ＝60°。`,o:[{t:'ray',a:O,b:Q,main:1}]}]}},
+  why:'OP＝OQ＝PQ（すべて同じ半径）なので△OPQは正三角形。正三角形の1つの角は60°。'},
+ {k:'a30',n:'30°の角',g:{O:[200,440],A:[740,440]},build(g){const {O,A}=g;const r=Math.min(260,dist(O,A)*.6);const P=add(O,mul(nrm(sub(A,O)),r));const X=ccx(O,r,P,r);const Q=cross(O,A,X[0])<0?X[0]:X[1];const r2=r*.75;const X2=ccx(P,r2,Q,r2);const E=X2.sort((p,q)=>dist(q,O)-dist(p,O))[0];
+  return {given:[{t:'ray',a:O,b:A},{t:'pt',p:O,l:'O'}],steps:[
+   {s:`60°の角をつくる：Oを中心に弧をかいてPをとり、Pを中心に同じ半径の弧をかいて交点Qをとる。`,o:[arcAround(O,r,[P,Q],10),{t:'pt',p:P,l:'P'},arcAround(P,r,[Q],18),{t:'pt',p:Q,l:'Q'}]},
+   {s:`∠POQ（60°）の二等分線をかく：P、Qを中心に等しい半径の弧をかき、交点をEとする。`,o:[arcAround(P,r2,[E],16),arcAround(Q,r2,[E],16),{t:'pt',p:E,l:'E'}]},
+   {s:`半直線OEをひく。∠POE＝30°。`,o:[{t:'ray',a:O,b:E,main:1}]}]}},
+  why:'正三角形でできる60°を、角の二等分線で半分にすると30°。'},
+ {k:'a45',n:'45°の角',g:{O:[380,430],A:[760,430]},build(g){const {O,A}=g;const u=nrm(sub(A,O));const r=110;const Cp=sub(O,mul(u,r)),D=add(O,mul(u,r));const r2=r*1.5;const X=ccx(Cp,r2,D,r2);const E=X[0][1]<X[1][1]?X[0]:X[1];const F=add(O,mul(nrm(sub(E,O)),r));const r3=dist(D,F)*.8;const X3=ccx(D,r3,F,r3);const G=X3.sort((p,q)=>dist(q,O)-dist(p,O))[0];
+  return {given:[{t:'line',a:sub(O,mul(u,260)),b:A},{t:'pt',p:O,l:'O'}],steps:[
+   {s:`Oを通る垂線をかく：Oを中心に弧をかいて直線との交点C、Dをとり、C、Dから等しい半径の弧の交点Eをとる。`,o:[arcAround(O,r,[Cp],12),arcAround(O,r,[D],12),{t:'pt',p:Cp,l:'C'},{t:'pt',p:D,l:'D'},arcAround(Cp,r2,[E],14),arcAround(D,r2,[E],14),{t:'pt',p:E,l:'E'}]},
+   {s:`半直線OEをひく（∠DOE＝90°）。Oを中心とする弧とOEの交点をFとする。`,o:[{t:'ray',a:O,b:E},arcAround(O,r,[D,F],6),{t:'pt',p:F,l:'F'}]},
+   {s:`∠DOF の二等分線をかく：D、Fを中心に等しい半径の弧をかき、交点をGとする。`,o:[arcAround(D,r3,[G],16),arcAround(F,r3,[G],16),{t:'pt',p:G,l:'G'}]},
+   {s:`半直線OGをひく。∠DOG＝45°。`,o:[{t:'ray',a:O,b:G,main:1}]}]}},
+  why:'垂線でつくった90°を、角の二等分線で半分にすると45°。'},
+ {k:'cc',n:'円の中心（外心）',g:{A:[260,380],B:[460,140],C:[680,360]},build(g){const {A,B,C:Cc}=g;const pb=(P,Q)=>{const r=dist(P,Q)*.7;const X=ccx(P,r,Q,r);return {r,X}};const p1=pb(A,B),p2=pb(B,Cc);const O=llx(p1.X[0],p1.X[1],p2.X[0],p2.X[1]);const R=O?dist(O,A):0;
+  return {given:[{t:'pt',p:A,l:'A'},{t:'pt',p:B,l:'B'},{t:'pt',p:Cc,l:'C'},{t:'seg',a:A,b:B,thin:1},{t:'seg',a:B,b:Cc,thin:1}],steps:[
+   {s:`線分ABの垂直二等分線をかく（A、Bを中心に同じ半径の弧→交点を結ぶ）。`,o:[arcAround(A,p1.r,p1.X,12),arcAround(B,p1.r,p1.X,12),{t:'line',a:p1.X[0],b:p1.X[1]}]},
+   {s:`線分BCの垂直二等分線をかく。`,o:[arcAround(B,p2.r,p2.X,12),arcAround(Cc,p2.r,p2.X,12),{t:'line',a:p2.X[0],b:p2.X[1]}]},
+   {s:`2本の交点Oが円の中心。Oを中心に半径OAの円をかくと、A、B、Cを通る。`,o:O?[{t:'pt',p:O,l:'O'},{t:'circ',c:O,r:R,main:1}]:[]}]}},
+  why:'ABの垂直二等分線上の点は A、B から等しい距離、BCの垂直二等分線上の点は B、C から等しい距離。交点Oは OA＝OB＝OC なので、A、B、C を通る円の中心（三角形ABCの外心）。'},
+ {k:'ic',n:'三角形の内心',g:{A:[180,450],B:[740,450],C:[420,120]},build(g){const {A,B,C:Cc}=g;const bis=(O,P,Q)=>{const r=Math.min(dist(O,P),dist(O,Q))*.3;const c1=add(O,mul(nrm(sub(P,O)),r)),c2=add(O,mul(nrm(sub(Q,O)),r));const r2=dist(c1,c2)*.8;const E=ccx(c1,r2,c2,r2).sort((p,q)=>dist(q,O)-dist(p,O))[0];return {r,c1,c2,r2,E}};const b1=bis(A,B,Cc),b2=bis(B,A,Cc);const I=llx(A,b1.E,B,b2.E);const rr=I?Math.abs(cross(A,B,I))/dist(A,B):0;const foot=I?add(A,mul(nrm(sub(B,A)),((I[0]-A[0])*(B[0]-A[0])+(I[1]-A[1])*(B[1]-A[1]))/dist(A,B))):null;
+  return {given:[{t:'seg',a:A,b:B},{t:'seg',a:B,b:Cc},{t:'seg',a:Cc,b:A},{t:'pt',p:A,l:'A'},{t:'pt',p:B,l:'B'},{t:'pt',p:Cc,l:'C'}],steps:[
+   {s:`∠Aの二等分線をかく。`,o:[arcAround(A,b1.r,[b1.c1,b1.c2],8),arcAround(b1.c1,b1.r2,[b1.E],14),arcAround(b1.c2,b1.r2,[b1.E],14),{t:'ray',a:A,b:b1.E}]},
+   {s:`∠Bの二等分線をかく。`,o:[arcAround(B,b2.r,[b2.c1,b2.c2],8),arcAround(b2.c1,b2.r2,[b2.E],14),arcAround(b2.c2,b2.r2,[b2.E],14),{t:'ray',a:B,b:b2.E}]},
+   {s:`交点Iが内心。Iから辺までの距離を半径にして円をかくと、3辺に接する（内接円）。`,o:I?[{t:'pt',p:I,l:'I'},{t:'seg',a:I,b:foot,thin:1},{t:'circ',c:I,r:rr,main:1}]:[]}]}},
+  why:'角の二等分線上の点は、角の2辺から等しい距離にある。∠A、∠Bの二等分線の交点Iは、3辺から等しい距離にあるので、3辺に接する円の中心になる。'}];
+function defaults(){return {v:1,tab:'see',k:'pb',step:0,g:{},speed:1,showWhy:false,ord:null}}
+let S=defaults();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const cur=()=>C.find(c=>c.k===S.k)||C[0];
+const G=()=>{const c=cur();return {...c.g,...(S.g[c.k]||{})}};
+// ---- 描画
+function lineThrough(a,b,ext=2000){const u=nrm(sub(b,a));return [sub(a,mul(u,ext)),add(b,mul(u,ext))]}
+function opSVG(o,prog=1,given=false){const col=o.main?'#dc2626':given?'#0f172a':'#0f766e',w=o.main?3.5:o.thin?1.4:given?2.6:1.8;
+ if(o.t==='pt'){if(prog<1)return '';return `<circle cx="${o.p[0]}" cy="${o.p[1]}" r="${o.sm?3.5:4.5}" fill="#0f172a"/><text x="${o.p[0]+8}" y="${o.p[1]-8}" font-size="${o.sm?15:19}" font-weight="bold" fill="#0f172a">${o.l||''}</text>`}
+ if(o.t==='arc'){const a1=o.a0+(o.a1-o.a0)*prog;const P0=[o.c[0]+o.r*Math.cos(o.a0*d2r),o.c[1]+o.r*Math.sin(o.a0*d2r)],P1=[o.c[0]+o.r*Math.cos(a1*d2r),o.c[1]+o.r*Math.sin(a1*d2r)];return `<path d="M${P0[0]} ${P0[1]}A${o.r} ${o.r} 0 ${Math.abs(a1-o.a0)>180?1:0} 1 ${P1[0]} ${P1[1]}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`}
+ if(o.t==='circ'){if(prog>=1)return `<circle cx="${o.c[0]}" cy="${o.c[1]}" r="${o.r}" fill="none" stroke="${col}" stroke-width="${w}"/>`;return opSVG({t:'arc',c:o.c,r:o.r,a0:0,a1:359.9,main:o.main},prog)}
+ let a=o.a,b=o.b;if(o.t==='line')[a,b]=lineThrough(o.a,o.b);else if(o.t==='ray'){b=add(o.a,mul(nrm(sub(o.b,o.a)),2000))}
+ const e=add(a,mul(sub(b,a),prog));return `<line x1="${a[0]}" y1="${a[1]}" x2="${e[0]}" y2="${e[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${o.lab&&prog>=1?`<text x="${o.b[0]+10}" y="${o.b[1]-10}" font-size="18" font-style="italic" fill="#0f172a">${o.lab}</text>`:''}`}
+function toolSVG(o,prog){if(o.t==='arc'||o.t==='circ'){const a0=o.t==='circ'?0:o.a0,a1v=o.t==='circ'?359.9:o.a1;const a=(a0+(a1v-a0)*prog)*d2r;const pen=[o.c[0]+o.r*Math.cos(a),o.c[1]+o.r*Math.sin(a)];const m=mid(o.c,pen);const n=nrm([-(pen[1]-o.c[1]),pen[0]-o.c[0]]);const h=Math.max(70,o.r*.75);let ap=add(m,mul(n,h));if(ap[1]>m[1])ap=sub(m,mul(n,h));
+  return `<g opacity=".9"><line x1="${ap[0]}" y1="${ap[1]}" x2="${o.c[0]}" y2="${o.c[1]}" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><line x1="${ap[0]}" y1="${ap[1]}" x2="${pen[0]}" y2="${pen[1]}" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><circle cx="${ap[0]}" cy="${ap[1]}" r="9" fill="#334155"/><circle cx="${o.c[0]}" cy="${o.c[1]}" r="3" fill="#dc2626"/><circle cx="${pen[0]}" cy="${pen[1]}" r="4" fill="#f59e0b"/></g>`}
+ if(o.t==='line'||o.t==='ray'||o.t==='seg'){let a=o.a,b=o.b;if(o.t==='line'){const u=nrm(sub(b,a));a=sub(a,mul(u,120));b=add(b,mul(u,120))}const u=nrm(sub(b,a));const nv=[-u[1],u[0]];const L=dist(a,b);const r0=sub(a,mul(u,20)),hh=26;const pts=[add(r0,mul(nv,4)),add(add(r0,mul(u,L+40)),mul(nv,4)),add(add(r0,mul(u,L+40)),mul(nv,4+hh)),add(r0,mul(nv,4+hh))];const pts2=pts.map(p=>p);const flip=pts.map(p=>sub(p,mul(nv,2*(4+hh/2))));
+  return `<polygon points="${(nv[1]<0?pts:flip).map(p=>p.join(',')).join(' ')}" fill="#bfdbfe" fill-opacity=".55" stroke="#1e40af" stroke-width="1"/>`}return ''}
+let anim=null;// {step,t}
+function draw(){const sv=$('#cv');if(!sv)return;const c=cur();const B=c.build(G());let s='';for(let x=0;x<=W;x+=40)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#f1f5f9"/>`;for(let y=0;y<=H;y+=40)s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#f1f5f9"/>`;
+ s+=B.given.map(o=>opSVG(o,1,true)).join('');
+ B.steps.forEach((st,i)=>{if(i<S.step-(anim?1:0))s+=st.o.map(o=>opSVG(o,1)).join('')});
+ if(anim){const st=B.steps[anim.step];const n=st.o.length;const k=Math.min(n-1,Math.floor(anim.t*n));const lt=anim.t*n-k;st.o.forEach((o,j)=>{if(j<k)s+=opSVG(o,1);else if(j===k){s+=opSVG(o,lt);s+=toolSVG(o,lt)}})}
+ const g=G();s+=Object.entries(g).map(([k,p])=>`<circle data-g="${k}" cx="${p[0]}" cy="${p[1]}" r="14" fill="#f59e0b" fill-opacity=".18" stroke="#f59e0b" stroke-dasharray="3 3" style="cursor:grab"/>`).join('');
+ sv.innerHTML=s}
+function render(){$('#tabs').innerHTML=[['see','手順を見る'],['ord','手順ならべかえ'],['pr','手順カード印刷']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');$('#hdrR').innerHTML='';({see:vSee,ord:vOrd,pr:vPr})[S.tab]()}
+function picker(){return `<div class="card"><div class="row">${C.map(c=>`<button class="chip ${S.k===c.k?'on':''}" data-k="${c.k}">${c.n}</button>`).join('')}</div></div>`}
+function vSee(){const c=cur();const B=c.build(G());const n=B.steps.length;
+ $('#main').innerHTML=`${picker()}<div class="sk"><div><div class="cvw"><svg id="cv" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif"></svg></div>
+ <div class="ctl" style="margin-top:8px"><button class="btn sm ghost" data-act="first">⏮</button><button class="btn sm ghost" data-act="prev">◀</button><button class="btn sm main" data-act="next">▶ 次の手順</button><button class="btn sm ghost" data-act="all">⏭ 全部</button><button class="btn sm ghost" data-act="auto">▶▶ 自動再生</button>
+ <span class="small">速さ</span><select class="inp" id="spS" style="width:auto">${[[0.5,'ゆっくり'],[1,'ふつう'],[2,'はやい']].map(([v,t])=>`<option value="${v}" ${S.speed==v?'selected':''}>${t}</option>`).join('')}</select><button class="btn sm ghost" data-act="reset">点の位置をもどす</button></div>
+ <p class="small muted">オレンジの点線の丸（もとの点）をドラッグすると、図が変わっても同じ手順でかけることがわかります。</p></div>
+ <div><div class="card" style="margin:0 0 12px"><h2>${c.n}の作図（${Math.min(S.step,n)} / ${n}）</h2><ol class="stl">${B.steps.map((st,i)=>`<li data-st="${i+1}" class="${i<S.step?'done':''} ${i===S.step-1?'cur':''}"><span class="n">${i+1}</span><span>${st.s}</span></li>`).join('')}</ol></div>
+ <div class="card" style="margin:0"><button class="btn sm ${S.showWhy?'main':'ghost'}" data-act="why">💡 なぜこれでいいの？</button>${S.showWhy?`<div class="why" style="margin-top:8px">${c.why}</div>`:''}</div></div></div>`;
+ draw();bindDrag()}
+function bindDrag(){const sv=$('#cv');let dg=null;const pt=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return [Math.max(20,Math.min(W-20,q.x)),Math.max(20,Math.min(H-20,q.y))]};
+ sv.addEventListener('pointerdown',e=>{const k=e.target.dataset?.g;if(k){dg=k;try{sv.setPointerCapture(e.pointerId)}catch(_){}}});
+ sv.addEventListener('pointermove',e=>{if(!dg)return;const c=cur();const g={...G(),[dg]:pt(e)};try{const B=c.build(g);if(B.steps.some(st=>st.o.some(o=>o.p&&(!isFinite(o.p[0])))))return}catch(_){return}S.g[c.k]=g;draw()});
+ sv.addEventListener('pointerup',()=>{if(dg){dg=null;save();vSee()}})}
+function play(step,done){const dur=900*cur().build(G()).steps[step].o.filter(o=>o.t!=='pt').length/S.speed+200;const t0=performance.now();anim={step,t:0};S.step=step+1;vSee();const f=now=>{if(!anim)return;anim.t=Math.min(1,(now-t0)/dur);draw();if(anim.t<1)requestAnimationFrame(f);else{anim=null;save();vSee();done&&done()}};requestAnimationFrame(f)}
+let autoOn=false;
+const ACT={next(){if(anim)return;const n=cur().build(G()).steps.length;if(S.step>=n)return;play(S.step)},prev(){anim=null;autoOn=false;S.step=Math.max(0,S.step-1);save();vSee()},first(){anim=null;autoOn=false;S.step=0;save();vSee()},all(){anim=null;autoOn=false;S.step=99;save();vSee()},
+ auto(){if(anim)return;autoOn=true;S.step=0;vSee();const n=cur().build(G()).steps.length;const go=i=>{if(!autoOn||i>=n){autoOn=false;return}play(i,()=>setTimeout(()=>go(i+1),500))};go(0)},
+ why(){S.showWhy=!S.showWhy;save();vSee()},reset(){delete S.g[S.k];save();vSee()},
+ ordNew(){newOrd();render()},ordChk(){S.ord.done=true;save();render()},ordUndo(){S.ord.pick.pop();save();render()}};
+function newOrd(){const c=pick2(C);const steps=c.build(c.g).steps.map(s=>s.s);S.ord={k:c.k,steps,shuf:shuffle(steps.map((_,i)=>i)),pick:[],done:false}}
+const pick2=a=>a[Math.floor(Math.random()*a.length)];const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&a.length>1)[a[0],a[1]]=[a[1],a[0]];return a};
+function vOrd(){if(!S.ord)newOrd();const o=S.ord;const c=C.find(x=>x.k===o.k);
+ $('#main').innerHTML=`<div class="card ord"><h2>「${c.n}」の作図。正しい順にクリックしよう。</h2><div class="sk"><div>${o.shuf.map(i=>`<button data-oi="${i}" class="${o.pick.includes(i)?'pk':''}" ${o.pick.includes(i)||o.done?'disabled':''}>${o.steps[i]}</button>`).join('')}</div>
+ <div class="ans">${o.pick.map((i,j)=>`<div class="${o.done?(i===j?'ok':'ng'):''}">${j+1}. ${o.steps[i]}</div>`).join('')||'<p class="muted small">ここに順番にならびます</p>'}</div></div>
+ <div class="row" style="margin-top:10px">${o.done?`<b>${o.pick.every((i,j)=>i===j)?'🎉 正解！':'ちがうところがあります（赤）'}</b><button class="btn main" data-act="ordNew">次</button><button class="btn ghost" data-k="${o.k}" data-goto="1">アニメで見る</button>`:`<button class="btn ghost" data-act="ordUndo" ${o.pick.length?'':'disabled'}>1つもどす</button><button class="btn main" data-act="ordChk" ${o.pick.length===o.steps.length?'':'disabled'}>答え合わせ</button>`}</div></div>`}
+function vPr(){$('#main').innerHTML=`<div class="card"><h2>手順カードを印刷</h2><p class="small muted">えらんだ作図の、手順ごとの図（完成までの途中経過）と説明を1枚にまとめます。</p><div class="row">${C.map(c=>`<label class="chip"><input type="checkbox" class="prC" value="${c.k}" ${c.k===S.k?'checked':''}> ${c.n}</label>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn main" data-act2="print">印刷</button></div></div>`}
+function printCards(ks){const body=ks.map(k=>{const c=C.find(x=>x.k===k);const B=c.build({...c.g,...(S.g[k]||{})});const frames=B.steps.map((st,i)=>{let s=B.given.map(o=>opSVG(o,1,true)).join('');B.steps.slice(0,i+1).forEach(t=>s+=t.o.map(o=>opSVG(o,1)).join(''));return `<div style="break-inside:avoid;border:1px solid #ccc;border-radius:8px;padding:6px"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${s}</svg><div style="font-size:13px"><b>${i+1}.</b> ${st.s}</div></div>`}).join('');return `<div style="break-inside:avoid;margin-bottom:12px"><h3 style="margin:6px 0">${c.n}</h3><div style="display:grid;grid-template-columns:repeat(${Math.min(3,B.steps.length)},1fr);gap:8px">${frames}</div><div style="font-size:12px;margin-top:4px">なぜ：${c.why}</div></div>`}).join('');
+ printHTML(`<h2>作図の手順</h2>${body}`,'A4',10)}
+document.addEventListener('click',e=>{const t=e.target;const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;save();render();return}
+ const gt=t.closest('[data-goto]');if(gt){S.k=gt.dataset.k;S.step=0;S.tab='see';save();render();return}
+ const k=t.closest('[data-k]');if(k){anim=null;autoOn=false;S.k=k.dataset.k;S.step=0;S.showWhy=false;save();render();return}
+ const st=t.closest('[data-st]');if(st){anim=null;autoOn=false;S.step=+st.dataset.st;save();vSee();return}
+ const oi=t.closest('[data-oi]');if(oi){S.ord.pick.push(+oi.dataset.oi);save();render();return}
+ const a2=t.closest('[data-act2]');if(a2){const ks=$$('.prC').filter(x=>x.checked).map(x=>x.value);if(!ks.length)return toast('作図をえらんでください');printCards(ks);return}
+ const a=t.closest('[data-act]');if(a&&ACT[a.dataset.act])ACT[a.dataset.act]()});
+document.addEventListener('change',e=>{if(e.target.id==='spS'){S.speed=+e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(S.tab!=='see'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();ACT.next()}else if(e.key==='ArrowLeft')ACT.prev()});
+$('#logo').onclick=()=>{S.tab='see';render()};
+load();render();registerSW();
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,UklGRk4MAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSJ4CAAABCjm2bauN9P+33NwTYO5hVNjcMfMIymMpmEGl1SF3zswQFWVclVn6WgtM0m0I73svIhxIkho3uxBURJJzh0Mv4KgMiXekHTgzPv3gw8JmXtAWPjyYHj9zICHpLbhG2RKSh65NPl9J84G0lee8dsiRQRuDV0ce7TxZz0tmKSOrIDOjlNQnnaOObPlGRolj+9LsRi6SdrMoQ5CZmohszF5qOyb1D1rknntvSk+/+4a7q3S80T2ONW/jg2vf/Va+GVFGJi0T+Xa37YKv13vueTlfaiJN5Pm5Gp1e3cGZ3lGdAz1Y1zUDeXUuzyg1k5Q5dQy1TNs9UXilAZrIxG5qDXrqRR9vA84XNrIkHJvLu9IYVeaMyYh6dbPftGZmbepI0uL1tNRmxeh0hPGNNGZ5w2S0G0MPlVcqCiBXnA6pY1ulIsiWDSWBJ5byQiFElnSIL7iXXa+K3UBoogx+sG8q7woMVTjQpbxcKpJwgHjuW4pEArm0z7O/nemdhDNH+xrl6VgomFD7iA873uQZGiimwffau1Ufmutuj/Hc+ztmeGD8rZ5Ve6+0iEarxm//WFpE83G7r9gLeaGQIlqawPvRMGHUwiM8vJVHTFC2DruQsFOdjTlZmXg+Q4aS7uCGRFRQ9KDjtepq1MXmOCFdXKgYk+fYN5bsX5aIC4ruP5MKNO1MR6DFRKfRMf0AHQ8+5EQGxRbRYZvoMPnvJ/4U/I3wv9f4v0v4v6v4/wv4/2v4/8v4cQV8XPQHxHX4cSl+XI2fF+DnNfB5GX5eiZ4X/wF5PX5dAr6ugl8Xgq9rwdfl8OuK8HVR+Loufl0avq4O3xeA72vA92Xg+0rwfTH4vh58XxK+rwrfF4bva6P35eHPFaCfi4A/14F+LuVPPlcDfy6IVlA4IIoJAAAwJgCdASpgAGAAPmEkj0UkIiEZyjUkQAYEs4BncmxsolgDeEsAv+wDwd71/N3DKxr9bOpf3Xvn8Ah3faBd5u+1/1fQ/65eaj6W/6LwmfvH+69gT+hf3f/o/dH8sGix6n/7/uF/zP+t/8P1uOpL/XFp7+BBE5n9PeAYmIH4LZCtKE199dUD1yODZb9PhS3Qd0HYRjATogY/eZCvX3sWRoaGq1mAJqbjo2zR93KRo7rof4QJeVwypsmbO0Dg1nDlDwtwgOXWmH7ZOaeDsrJC6zgTfr1j/Er3x3UvxGMcVYFPYQBGpeFs9lroQ8pJur/1ZUBRA4tzNAPex3ISav7SwnWUGzYrfj1uYbmeJi5dArSdZA8T5Egp4l0RkNqkp8WhOAPWhsSYejDwLhmxc6AEDBvt3jIkoxcO6umLwAD+/8MKaP/mId36NBGjkcTxJYe8V6tJknlKV4+WZB5ZgagF/0kSqKyWnAVWySb0B18t8nz2wvhvpU9MJJls6gLWxzzihVh11Ar36YC+LpOpRScMttF+D0IVBSrVsFJrutM9+fN+wYeUHf8I+CuGyK28CgskeHZMVvY+6+fcA7JGjmFYofuLd2dq0747lQc64WYnIhVQj63sQRGUUqwtf4FRMkEPsfgieXObpvJTQ9ofpmsxRxGqeotkQV+Dp69pW+fhWnxvqsbo54isQFnS4mgwnXNp3BN7W6MZQ+bU0Txli7JuAqAKfAXDEolxXgFmQPO3aNTpUglAmaEXg2wXror+9+to+QFyqE27oCX3dWELMoPzIHz1bl4HVA3z/EOHNo//EpAHTbs8QpSMy7ZlExUBAquxLypK1jzUyvkZ7Fm6s5gZIzZYMLKvzBtx1Rgx0we110ZF3WL8RSxmWf+Dt9QPB5GVNOx57KXdL671tVpD8WZ6igu2/+xMxqbb0pqN6gpKESFLHMc/79V+EXDMSdf+XwMOeo1Ije+4Ve2R7jl547/+mhy7sFKFH55wXOz58uBoce47OT23ldLJK6d5hucZPtBHk1U0tko8L+UoCVvQSfvcc3zHLlfDyldciqNM1Kazjxfje9rNrgI13MAJOVZPzE4KGSD8UabSXRT/TJZzFNN8+K5GVf/s4cMbFhZr21FO3IbKyeAZhUrmK1Y25VdW+bicacjaBZ+yDjZl/zNnun6jF6Zlpw2zYPsq5ATOj0FNlAHIGbsEU8SWLiFxfdPp7jlKKMfbbGydBK+u/vTcT+AlvaLdTrjcIoz29ViTis3o8WQfFdtJvPA3TRTy0PTcG2aNWV/vjn8AvSKuM75MwrFtP0f8U/oiXSWq44GzQwf6BzU8O3A4XMOGxQJlrJXtzHMzWVpt0FBH4FlFoWgBz99uUxS7kdm3x8ZaGWBwI0II8HOMTSIlZLm4oQN8x3EgvZbgxsOeTZF0aj5d3/0XEwQHo3s5DDFkw/qD2JodGocQAbIiaVAu8PhH1Z6kewu0fDinxHP8RMEv+q6iHNNT8ktYzC+0WdtInsibdDvVTcmSlgdmGvUa1624wDr0lnngYkedJ7ImaRqVjleeb+oJK/YwLT5CNrvNyMyKuWmlOEfKgI9iriuNpclVPYhocaf60hfW+hbjZDPl9QU1gECeyGxrw3EYdRIo4GQFG5irBywEu0IrZO0Zh35hAgue7o/Zt6yJr62NqV/jgi7mLA40SId9kTixsqJAgVJ35l0Jrc1bcZiI6JgJpXmSDWu0ntK0ZYq0qP5z8UFgP8GFEQfViXdL8dWbfpldOR08TQBKobxMRbmZZeUpdbmZusxu4idAnZksosmMaE1avSx0EDvYXS594MDS6bDPTO2EaIgraF1FA0dbYgtXUxV1YKJ03Ffp2V0p+EW7Ium/ePxp+3+bDoMbuSXZhlCN/3hmeKpIqsxvuSTPcALlMBNWER06ahExhrk++QtmiLklvb6f3OMiJUWEtjDNoG/FKgN2N4UFrlgMW4FkONWRsKweMyYyAm+ryEGev33GulID+X3VG0aNnkn8nYrxT/niu3vfB6lfXmbm1/dvuNkmf+G0N6UVo4GxM1NZpV6bduyXo1IAbkk4Nb0SC02HfPj7dWWOkVBBHfVY/8XBwDA+qaW24odHkTCGo0d/wgR+X1Ud5t9+b3NjP0bL9ExWwFXSx0bC+5pS220Jflh8OR0W0Iu7ns2UB3pkDopwfLNWFThcXEDmFwHUdxRJWYk/aIAvQMV3Hbc0cA2YI7OnViYMV/IcPijGtqG8NrWHsb1Qx2GH5xvSeIs73BqtOmq0ux/EWvkPwOC1jdQo/DxnOkDiYbLA8egF2+NvbvjekdGwQS0sPie8GQILCyBJ9g0AYHevTn8nvDzhwXg6ZNYWpFxAix+B+yXENJAN6VrdIqa8iWf0A/M5W78x1fFyhd0Crr5fJPY++ZHoULVCIMA3fqxWIC8qJMHzz26r3bpJISUxmg/X9eHYrhq5KvrM6RKehwSmSKc3h1eKtn1qffyd3uKFtFyQJhYx0UxrTjUnEAILmiLU+o04B6Ub+1tnGcyvSbkO3WOGTYHiOE3rak4nF77Ztvk803Dtff0Ii8XPmeF0/DattmMnP2j33NeOGs291W13OgpF+aFJqZW0Zcm5o1F6fHMuXjgMGdp56xD7Zm1Sstbr063pSC0S98rQr/j0a/KLK5Xl6q23soct7EOQ58wJut6mxKg9G/lsZ0zNE3aBl3gJiFO+FVH8oePoahfxuq2AcLH1XfRv+wxzQViJOxbHt7tDBC3hBr2pO2BeS+5j6p8ZQoD5jt6xSc2fg3DQHu4dpI+buIClflrJQufFJ/+fEJ+6nxyYAAWhr3SedwqbjGOtAVB/emj8px4OP3P5Q1d/v1RN+auYE12FeJf2reuc+OQm9ujWA7JPhXU9xNTA4gPKu5wM4cNBH8YhwJWNslMN5Cc6rqS8aPLCpfEeTG3J6xJn/zCntDPGLVjuDHWiJzkYDqPOGL6Jvnv6tbSiqq4QtOzZBJ9nmzfTLWmiG3V38a/qNn/cwg4LRit/1yqrQSDGJxwZ5OFmxSuS35Je0W0rl17M9J3I3IDLTDTdKTjgHsqwnPrE0Ji/VQ5eYDk7pCDO9U9XjgA3gWL4GOw4L9ajf258u4LyYAE+3FEa7TRkrraUQMF9Xg2lqrSvCe/J3Udn/P7qB2I2ojf7Rng2B7RInC84vHYO8NWkD7gs/30ClxPfk9jI+Vu8u5VEGK18F0qvzpsDVCE+bSkRj/5eLW3AyBVY2iCf+IeAMsu95zkqYK55T3zamAA=';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>

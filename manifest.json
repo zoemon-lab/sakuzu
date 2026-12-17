@@ -1,0 +1,27 @@
+{
+  "name": "サクズ｜作図の手順",
+  "short_name": "サクズ",
+  "description": "垂直二等分線・角の二等分線・垂線（直線上の点／直線外の点）・正三角形・円の接線・30°/45°/60°の角・円の中心・三角形の内心と外心の11種類。コンパスが針をさして弧をかき、定規が線を引く様子を1ステップずつ再生します。もとの点はドラッ",
+  "id": "/sakuzu/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
